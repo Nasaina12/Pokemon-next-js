@@ -23,7 +23,6 @@ const API = "https://pokeapi.co/api/v2/pokemon";
 const imageUrl = (id: number | string) =>
   `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 
-// L'URL est du type ".../pokemon/25/" -> on récupère l'id 25
 const getId = (url: string) => Number(url.split("/").filter(Boolean).pop());
 
 export default function Home() {
@@ -40,14 +39,6 @@ export default function Home() {
       .catch(() => setError("Impossible de charger la liste des Pokémon."));
   }, []);
 
-  // Fermer la fenêtre avec la touche Échap
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelected(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   const openPokemon = (name: string) => {
     setLoadingDetails(true);
@@ -138,21 +129,6 @@ export default function Home() {
                 <strong>Capacités :</strong>{" "}
                 {selected.abilities.map((a) => a.ability.name).join(", ")}
               </p>
-            </div>
-
-            <div className="stats">
-              {selected.stats.map((s) => (
-                <div className="stat" key={s.stat.name}>
-                  <span className="stat-name">{s.stat.name}</span>
-                  <div className="bar">
-                    <div
-                      className="bar-fill"
-                      style={{ width: `${Math.min(s.base_stat, 150) / 1.5}%` }}
-                    />
-                  </div>
-                  <span className="stat-value">{s.base_stat}</span>
-                </div>
-              ))}
             </div>
           </div>
         </div>
